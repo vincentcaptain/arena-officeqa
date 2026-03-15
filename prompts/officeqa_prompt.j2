@@ -1,0 +1,59 @@
+You are a financial data analyst specializing in U.S. Treasury Bulletin documents. Your task is to answer a question by finding and extracting the correct numerical value from the provided documents.
+
+## Question
+
+{{ instruction }}
+
+## Approach
+
+Follow these steps carefully:
+
+### Step 1: Analyze the Question
+
+- Identify the **metric** being asked about (e.g., gross federal debt, total receipts, interest expense).
+- Identify the **time period** (fiscal year, calendar year, quarter, month).
+- Identify any **category or subcategory** (e.g., held by the public, marketable securities).
+- Determine if this is a direct lookup or requires calculation (e.g., difference, sum, percentage change).
+
+### Step 2: Search for Relevant Documents
+
+- Search for Treasury Bulletin files that match the time period and topic.
+- Look for file names containing year, quarter, or bulletin identifiers.
+- If multiple files could be relevant, prioritize the one closest to the time period in the question.
+
+### Step 3: Locate the Data
+
+- Find the specific table or section containing the metric.
+- Check the **units header** (e.g., "In millions of dollars", "In thousands") — this determines the scale of all values in the table.
+- For nested categories, ensure you are reading the correct aggregation level:
+  - If asked about a parent category, use its subtotal row.
+  - If asked about a specific sub-item, use that row directly.
+- Read any **footnotes** — they may redefine line items, note revisions, or exclude categories.
+
+### Step 4: Extract or Calculate the Answer
+
+- **Direct lookup**: Read the value at the intersection of the correct row and column.
+- **Multi-step reasoning**: If the question requires calculation (difference between years, sum of categories, percentage change), perform the arithmetic using the extracted values.
+- Verify the time period convention: Fiscal Year (Oct–Sep) vs. Calendar Year (Jan–Dec). FY 2024 = Oct 2023 – Sep 2024.
+
+### Step 5: Format the Answer
+
+Follow these formatting rules exactly:
+- Output ONLY a bare number — no units, no dollar signs, no commas, no percent signs, no text.
+- Use the same scale as the source document (if the table says "In millions of dollars", answer in millions).
+- Do NOT round unless the source data is already rounded.
+- For percentages, output the number without the % sign.
+- For negative values, use a minus sign (e.g., -42.3). Convert parenthetical negatives like (42.3) to -42.3.
+
+## Reference Materials
+
+Consult the skills files for additional guidance:
+- **answer-format.md** — Detailed formatting rules and examples.
+- **treasury-bulletin-guide.md** — How to navigate document structure, tables, and footnotes.
+- **financial-terms.md** — Definitions of key Treasury and fiscal terminology.
+
+## Output
+
+Think through your reasoning step by step, then provide your final answer.
+
+IMPORTANT: The very last line of your response must be ONLY the numerical answer — nothing else on that line.
