@@ -1,0 +1,19 @@
+name: "arena-officeqa-mvp"
+version: "0.1.0"
+competition: "officeqa"
+description: "AI agent for answering financial questions from U.S. Treasury Bulletin documents"
+
+agent:
+  type: "harness"
+  harness_name: "codex"
+  model: "anthropic/claude-sonnet-4-5-20250929"
+  prompt_template_path: "prompts/officeqa_prompt.j2"
+  skills_dir: "skills/"
+  config:
+    reasoning_effort: "high"
+  env:
+    ANTHROPIC_API_KEY: "${oc.env:ANTHROPIC_API_KEY,''}"
+
+environment:
+  memory: "4G"
+  timeout_per_task: 300
