@@ -1,0 +1,95 @@
+# Ralph Progress Log
+Started: Sun Mar 15 02:13:09 PDT 2026
+---
+
+## Codebase Patterns
+- Git repo was initialized fresh; no pre-existing git history
+- Empty directories tracked via .gitkeep files
+- PRD and ralph scripts live in scripts/ralph/
+- arena.yaml uses Pydantic strict validation (extra="forbid") — no unknown fields allowed
+- Prompt template must use `{{ instruction }}` (not `{{ question }}`) for the task input variable
+- Skills dir files are copied into agent container at runtime
+- OmegaConf interpolation available for env vars: `${oc.env:VAR_NAME,default}`
+---
+
+## 2026-03-15 - US-001
+- Created project directory structure: prompts/, skills/, .arena/samples/, .arena/runs/
+- Added .gitkeep placeholder files in prompts/ and skills/ (and .arena subdirs)
+- Files changed: prompts/.gitkeep, skills/.gitkeep, .arena/samples/.gitkeep, .arena/runs/.gitkeep
+- **Learnings for future iterations:**
+  - Project root contains .whl files and install.sh — this is an Arena CLI distribution
+  - tasks/ directory already existed with a PRD markdown file
+  - No existing test/lint/typecheck infrastructure — quality checks are manual verification
+---
+
+## 2026-03-15 - US-002
+- Created arena.yaml at project root with full configuration
+- Configured: codex harness agent, anthropic/claude-sonnet-4-5-20250929 model, prompt template path, skills dir
+- Added environment config (4G memory, 300s timeout) and reasoning_effort: high
+- Files changed: arena.yaml
+- **Learnings for future iterations:**
+  - Schema extracted from arena_core whl: Pydantic models with extra="forbid" (strict)
+  - Prompt template variable is `{{ instruction }}` not `{{ question }}` — critical for US-006
+  - Codex agent supports `reasoning_effort` passthrough via `config:` dict
+  - Supported harness agents: codex, goose, opencode, openhands, openhands-sdk
+---
+
+## 2026-03-15 - US-003
+- Created skills/answer-format.md with comprehensive answer formatting rules
+- Covers: bare number output, scale/units preservation, no rounding, percentage handling, negative numbers
+- Includes examples table for quick reference
+- 42 lines (under 50-line limit)
+- Files changed: skills/answer-format.md
+- **Learnings for future iterations:**
+  - Skills files are markdown — use clear headers and examples for agent consumption
+  - Keep skills files concise; the agent loads them into context at runtime
+  - The examples table format is effective for showing input→output transformations
+---
+
+## 2026-03-15 - US-004
+- Created skills/treasury-bulletin-guide.md with comprehensive Treasury Bulletin navigation guide
+- Covers: document structure, table layout, nested categories, units/scale, fiscal vs calendar year, file naming, common pitfalls
+- 75 lines (under 80-line limit)
+- Files changed: skills/treasury-bulletin-guide.md
+- **Learnings for future iterations:**
+  - Matching the style of existing skills files (headers, bullet points, examples) keeps the agent context consistent
+  - Treasury Bulletin fiscal year convention (Oct–Sep) is a key gotcha worth emphasizing
+  - Cross-referencing other skills files (e.g., "see answer-format.md") helps the agent chain guidance
+---
+
+## 2026-03-15 - US-005
+- Created skills/financial-terms.md with 20 key Treasury Bulletin financial terms
+- Each term has a 1-2 sentence definition, sorted alphabetically
+- 45 lines (under 60-line limit)
+- Files changed: skills/financial-terms.md
+- **Learnings for future iterations:**
+  - 20 terms provides good coverage; the glossary can be expanded if agents struggle with specific terminology
+  - Consistent formatting (bold term — definition) matches markdown conventions used in other skills files
+  - Terms like "Fiscal Year" overlap with treasury-bulletin-guide.md — some redundancy is acceptable for standalone skill file usability
+---
+
+## 2026-03-15 - US-006
+- Created prompts/officeqa_prompt.j2 with structured 5-step reasoning prompt
+- Template uses `{{ instruction }}` variable (not `{{ question }}`) per codebase pattern
+- Steps: analyze question → search documents → locate data → extract/calculate → format answer
+- References all three skills files (answer-format.md, treasury-bulletin-guide.md, financial-terms.md)
+- Handles both direct lookup and multi-step reasoning (calculation) question types
+- Ends with explicit "last line must be ONLY the numerical answer" instruction
+- 59 lines total
+- Files changed: prompts/officeqa_prompt.j2
+- **Learnings for future iterations:**
+  - Jinja2 module not installed locally — syntax validation done via regex; full validation requires `pip install jinja2`
+  - Prompt template is the primary performance lever — iterate on step ordering and instructions after initial runs
+  - Keeping formatting rules in both the prompt and skills files provides redundancy that helps agent compliance
+---
+
+## 2026-03-15 - US-007
+- Created tasks/solution-proposal.md with solution proposal for Discord showcase
+- Covers: agent choice rationale (Codex + Claude Sonnet 4.5), prompt engineering strategy (5-step reasoning), all 3 skills files and their purpose, 5 planned improvements
+- 43 lines (under 100-line limit)
+- Files changed: tasks/solution-proposal.md
+- **Learnings for future iterations:**
+  - All user stories are now complete — the MVP is ready for initial Arena runs
+  - The solution proposal serves as documentation for the approach; update it after tuning iterations
+  - Next steps should focus on running the agent against sample data and iterating on the prompt template
+---

@@ -1,0 +1,120 @@
+{
+  "project": "Arena OfficeQA MVP",
+  "branchName": "ralph/arena-officeqa-mvp",
+  "description": "Build a minimal viable AI agent solution for the Arena OfficeQA competition — configure agent, prompt template, and skills to answer financial questions from U.S. Treasury Bulletin documents",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Create project directory structure",
+      "description": "As a competitor, I want the Arena project scaffolding so that I have the required file structure to build my solution.",
+      "acceptanceCriteria": [
+        "Directory 'prompts/' exists at project root",
+        "Directory 'skills/' exists at project root",
+        "Directory '.arena/samples/' exists at project root",
+        "Directory '.arena/runs/' exists at project root",
+        "Empty placeholder files created: prompts/.gitkeep, skills/.gitkeep"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Arena CLI init is blocked by DNS issue — manually create the structure"
+    },
+    {
+      "id": "US-002",
+      "title": "Create arena.yaml configuration",
+      "description": "As a competitor, I want an arena.yaml that configures Codex agent with an Anthropic model so that the Arena platform knows how to run my agent.",
+      "acceptanceCriteria": [
+        "arena.yaml exists at project root",
+        "Specifies 'codex' as the agent",
+        "Model set to 'anthropic/claude-sonnet-4-5-20250929'",
+        "Prompt template path set to 'prompts/officeqa_prompt.j2'",
+        "Skills directory set to 'skills/'",
+        "File is valid YAML (parseable without errors)"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "Exact arena.yaml schema may need adjustment once we see a real template — use best guess from CLI source code"
+    },
+    {
+      "id": "US-003",
+      "title": "Create answer format skills file",
+      "description": "As a competitor, I want a reference file that tells the agent exactly how to format numerical answers so that outputs match the scoring system.",
+      "acceptanceCriteria": [
+        "File exists at skills/answer-format.md",
+        "Specifies: output ONLY a bare number, no units, no dollar signs, no commas",
+        "Specifies: use the same scale/units as the source document (e.g., if table says 'millions of dollars', answer in millions)",
+        "Specifies: do not round unless the source data is already rounded",
+        "Specifies: for percentages, output the number without the % sign",
+        "File is under 50 lines to avoid context bloat"
+      ],
+      "priority": 3,
+      "passes": true,
+      "notes": "This is the most critical skill — wrong formatting means 0 score even with correct reasoning"
+    },
+    {
+      "id": "US-004",
+      "title": "Create Treasury Bulletin guide skills file",
+      "description": "As a competitor, I want a reference file that helps the agent understand Treasury Bulletin document structure so that it can navigate documents efficiently.",
+      "acceptanceCriteria": [
+        "File exists at skills/treasury-bulletin-guide.md",
+        "Describes common document sections: Summary, Tables, Footnotes",
+        "Explains table structure: row headers, column headers, nested categories",
+        "Notes that documents span 1939-2025 and file naming may include dates",
+        "Explains common units used: 'In millions of dollars', 'In thousands'",
+        "Mentions that footnotes often contain critical context for interpreting numbers",
+        "File is under 80 lines"
+      ],
+      "priority": 4,
+      "passes": true,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Create financial terms glossary skills file",
+      "description": "As a competitor, I want a glossary of key financial terms so the agent can correctly interpret Treasury Bulletin terminology.",
+      "acceptanceCriteria": [
+        "File exists at skills/financial-terms.md",
+        "Defines at least 15 key terms: public debt, gross federal debt, trust funds, fiscal year, Treasury securities, etc.",
+        "Each term has a 1-2 sentence definition",
+        "Terms are sorted alphabetically",
+        "File is under 60 lines"
+      ],
+      "priority": 5,
+      "passes": true,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Create Jinja2 prompt template",
+      "description": "As a competitor, I want a prompt template that guides the agent through a structured reasoning process to find and extract numerical answers from Treasury documents.",
+      "acceptanceCriteria": [
+        "File exists at prompts/officeqa_prompt.j2",
+        "Template accepts a {{ question }} variable",
+        "Prompt instructs agent to: (1) analyze the question to identify time period, document type, and metric, (2) search for relevant Treasury Bulletin files, (3) locate the specific table or section, (4) extract the exact numerical value",
+        "Prompt references skills files for formatting guidance",
+        "Prompt ends with explicit instruction to output ONLY the final numerical answer on the last line",
+        "Prompt handles both easy (direct lookup) and hard (multi-step reasoning) question types",
+        "Template is valid Jinja2 syntax"
+      ],
+      "priority": 6,
+      "passes": true,
+      "notes": "This is the primary lever for performance — iterate on this after initial validation"
+    },
+    {
+      "id": "US-007",
+      "title": "Create solution proposal document",
+      "description": "As a competitor, I want a written solution proposal describing my approach so that I can share it in the Discord showcase.",
+      "acceptanceCriteria": [
+        "File exists at tasks/solution-proposal.md",
+        "Describes agent choice (Codex) and model selection rationale",
+        "Describes prompt engineering strategy (structured reasoning, document navigation)",
+        "Lists all skills files and their purpose",
+        "Includes 'Planned Improvements' section with at least 3 next steps",
+        "Formatted for Discord readability (concise, uses headers and bullet points)",
+        "Under 100 lines total"
+      ],
+      "priority": 7,
+      "passes": true,
+      "notes": "Deliverable for EOD March 15, 2026"
+    }
+  ]
+}
