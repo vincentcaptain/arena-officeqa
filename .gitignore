@@ -1,0 +1,20 @@
+# Wheels
+*.whl
+
+# Arena local data
+.arena/runs/
+.arena/samples/
+
+# Environment / secrets
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Ralph internal
+scripts/ralph/.last-branch

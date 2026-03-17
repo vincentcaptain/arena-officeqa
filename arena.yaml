@@ -5,7 +5,7 @@ description: "AI agent for answering financial questions from U.S. Treasury Bull
 
 agent:
   type: "harness"
-  harness_name: "codex"
+  harness_name: "openhands"
   model: "anthropic/claude-sonnet-4-5-20250929"
   prompt_template_path: "prompts/officeqa_prompt.j2"
   skills_dir: "skills/"

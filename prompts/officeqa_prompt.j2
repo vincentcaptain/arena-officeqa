@@ -52,8 +52,17 @@ Consult the skills files for additional guidance:
 - **treasury-bulletin-guide.md** — How to navigate document structure, tables, and footnotes.
 - **financial-terms.md** — Definitions of key Treasury and fiscal terminology.
 
+## Where to Find Documents
+
+Treasury Bulletin documents are located at `/app/docs/`. List the files there first to see what is available.
+
 ## Output
 
 Think through your reasoning step by step, then provide your final answer.
 
-IMPORTANT: The very last line of your response must be ONLY the numerical answer — nothing else on that line.
+CRITICAL: You MUST write your final numerical answer to the file `/app/answer.txt`. Use a command like:
+```
+echo "YOUR_NUMBER" > /app/answer.txt
+```
+
+The answer must be ONLY a bare number — no units, no dollar signs, no commas, no percent signs, no text. Just the number.
